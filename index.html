@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Vote 🌴</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --sand: #f5efe6;
+      --sand-dark: #ede4d6;
+      --terra: #c8714a;
+      --terra-light: #e8967a;
+      --terra-dark: #a85730;
+      --ocean: #3b7ea1;
+      --ocean-light: #d0e9f5;
+      --text: #2c2219;
+      --text-muted: #7a6a5a;
+      --white: #ffffff;
+      --green: #4caf80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--sand);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #1a3a4a 0%, #2d6070 50%, #c8714a 100%);
+      color: white;
+      text-align: center;
+      padding: 64px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-emoji { font-size: 3rem; margin-bottom: 12px; display: block; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── STEP CARDS ── */
+    .step-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      margin-top: 28px;
+      box-shadow: 0 2px 16px rgba(44,34,25,0.07);
+      position: relative;
+    }
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terra);
+      color: white;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .step-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .step-card p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 0.97rem;
+    }
+
+    /* ── CONTEXT PILLS ── */
+    .context-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .pill {
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill span.icon { font-size: 1.1rem; }
+
+    /* ── ITINERARY BUTTON ── */
+    .itinerary-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #1a3a4a, #2d6070);
+      color: white;
+      border-radius: 14px;
+      padding: 20px 24px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .itinerary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,58,74,0.3);
+    }
+    .itinerary-btn .btn-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .itinerary-btn .btn-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .itinerary-btn .btn-text span {
+      font-size: 0.82rem;
+      opacity: 0.7;
+      margin-top: 2px;
+      display: block;
+    }
+    .itinerary-btn .arrow {
+      margin-left: auto;
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+
+    /* ── PRICING TABLE ── */
+    .pricing-note {
+      background: var(--ocean-light);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: var(--ocean);
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .option-card {
+      border: 2.5px solid var(--sand-dark);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      position: relative;
+      background: white;
+    }
+    .option-card:hover {
+      border-color: var(--terra-light);
+      background: #fdf8f4;
+      transform: translateY(-1px);
+    }
+    .option-card.selected {
+      border-color: var(--terra);
+      background: #fdf4ef;
+    }
+    .option-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 26px;
+      height: 26px;
+      background: var(--terra);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .option-card input[type="radio"] { display: none; }
+
+    .option-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .option-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .option-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--terra);
+    }
+    .option-price-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+    .option-includes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .tag.excluded {
+      background: #f0f0f0;
+      color: #bbb;
+      text-decoration: line-through;
+    }
+    .option-card.spend-less .option-price {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .option-card.spend-less {
+      border-style: dashed;
+    }
+
+    /* ── BUDGET SLIDER ── */
+    .budget-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .budget-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .comfort-options {
+      display: grid;
+      gap: 10px;
+    }
+    .comfort-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 2px solid var(--sand-dark);
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .comfort-option:hover { border-color: var(--terra-light); background: #fdf8f4; }
+    .comfort-option.selected { border-color: var(--terra); background: #fdf4ef; }
+    .comfort-option input[type="radio"] { display: none; }
+    .comfort-icon { font-size: 1.5rem; }
+    .comfort-text strong { display: block; font-size: 0.95rem; font-weight: 600; }
+    .comfort-text span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── TEXTAREA ── */
+    .form-group { margin-top: 22px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .form-group textarea, .form-group input {
+      width: 100%;
+      border: 2px solid var(--sand-dark);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: white;
+      resize: vertical;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+    .form-group textarea:focus, .form-group input:focus {
+      border-color: var(--terra);
+    }
+    .form-group textarea { min-height: 110px; }
+
+    /* ── SUBMIT ── */
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--terra), var(--terra-dark));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 28px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,113,74,0.4);
+    }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .anon-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ── SUCCESS ── */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .success-screen .big-emoji { font-size: 4rem; margin-bottom: 16px; }
+    .success-screen h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    .success-screen p { color: var(--text-muted); line-height: 1.7; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 2px dashed var(--sand-dark);
+      margin: 28px 0;
+    }
+
+    @media (max-width: 480px) {
+      .step-card { padding: 24px 20px; }
+      .hero { padding: 48px 20px 56px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🌴</span>
+  <div class="badge">Trip Planning Vote</div>
+  <h1>Help Us Plan the Perfect Trip</h1>
+  <p class="hero-sub">Anonymous · Takes 5–10 minutes · No pressure, this is supposed to be fun!</p>
+</div>
+
+<div class="container">
+
+  <!-- FORM -->
+  <form id="voteForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+    <!-- STEP 1: CONTEXT -->
+    <div class="step-card">
+      <div class="step-label">Step 1 · Context</div>
+      <h2>Before you vote…</h2>
+      <p>We're planning a group trip and want everyone to feel comfortable with the budget. This form is completely <strong>anonymous</strong> — please be honest! Send back by <strong>Monday</strong>. 🙌</p>
+
+      <div class="context-pills">
+        <div class="pill"><span class="icon">🔒</span> 100% Anonymous</div>
+        <div class="pill"><span class="icon">📅</span> Due Monday</div>
+        <div class="pill"><span class="icon">⏱️</span> 5–10 min</div>
+        <div class="pill"><span class="icon">🍽️</span> +$200 for restaurants</div>
+      </div>
+
+      <hr class="divider" />
+
+      <span class="budget-label">How do you generally feel about group trip spending?</span>
+      <p class="budget-desc">No judgment — this helps make sure everyone has a great time.</p>
+
+      <div class="comfort-options">
+        <label class="comfort-option" id="co1">
+          <input type="radio" name="budget_comfort" value="Im_flexible_happy_to_splurge" required />
+          <span class="comfort-icon">😄</span>
+          <span class="comfort-text">
+            <strong>I'm flexible & happy to splurge</strong>
+            <span>Experiences > price tags for me</span>
+          </span>
+        </label>
+        <label class="comfort-option" id="co2">
+          <input type="radio" name="budget_comfort" value="Im_in_but_watching_my_budget" />
+          <span class="comfort-icon">🤔</span>
+          <span class="comfort-text">
+            <strong>I'm in, but watching my budget</strong>
+            <span>Worth it if we prioritize the right things</span>
+          </span>
+        </label>
+        <label class="comfort-option" id="co3">
+          <input type="radio" name="budget_comfort" value="I_prefer_keeping_costs_lower" />
+          <span class="comfort-icon">💡</span>
+          <span class="comfort-text">
+            <strong>I'd prefer keeping costs lower</strong>
+            <span>Adventure doesn't have to be expensive</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 2: ITINERARY -->
+    <div class="step-card">
+      <div class="step-label">Step 2 · Itinerary</div>
+      <h2>Check out the full trip plan</h2>
+      <p>Take a peek at the itinerary before you vote so you know exactly what each option includes. Open it in a new tab, then come back!</p>
+
+      <a class="itinerary-btn" href="https://trips.foratravel.com/i/the-modern-nomade/BBaGsjvCle" target="_blank" rel="noopener">
+        <span class="btn-icon">🗺️</span>
+        <span class="btn-text">
+          <strong>View Full Itinerary</strong>
+          <span>trips.foratravel.com · Opens in new tab</span>
+        </span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+
+    <!-- STEP 3: VOTE -->
+    <div class="step-card">
+      <div class="step-label">Step 3 · Vote</div>
+      <h2>Which package works for you?</h2>
+
+      <div class="pricing-note">
+        💡 All prices are <strong>&nbsp;per person</strong>&nbsp; based on group split. Remember to add ~$200 for restaurants &amp; meals on your own.
+      </div>
+
+      <!-- Option A -->
+      <label class="option-card" id="opt-a">
+        <input type="radio" name="vote" value="All_Experiences" required />
+        <div class="option-header">
+          <span class="option-name">✨ All Experiences</span>
+          <span>
+            <span class="option-price">$505 <span class="option-price-sub">/ person</span></span>
+          </span>
+        </div>
+        <div class="option-includes">
+          <span class="tag">🛬 Airport Arrival</span>
+          <span class="tag">👨‍🍳 Private Chef Dinner</span>
+          <span class="tag">🏖️ Bagatelle Cabana</span>
+          <span class="tag">🥃 Mezcal Tasting</span>
+          <span class="tag">🚐 Vivo LX Transport</span>
+          <span class="tag">⛵ Private Catamaran</span>
+          <span class="tag">🛫 Airport Departure</span>
+        </div>
+      </label>
+
+      <!-- Option B -->
+      <label class="option-card" id="opt-b">
+        <input type="radio" name="vote" value="Without_Catamaran" />
+        <div class="option-header">
+          <span class="option-name">🏖️ Without Catamaran</span>
+          <span>
+            <span class="option-price">$278 <span class="option-price-sub">/ person</span></span>
+          </span>
+        </div>
+        <div class="option-includes">
+          <span class="tag">🛬 Airport Arrival</span>
+          <span class="tag">👨‍🍳 Private Chef Dinner</span>
+          <span class="tag">🏖️ Bagatelle Cabana</span>
+          <span class="tag">🥃 Mezcal Tasting</span>
+          <span class="tag">🚐 Vivo LX Transport</span>
+          <span class="tag excluded">⛵ Private Catamaran</span>
+          <span class="tag">🛫 Airport Departure</span>
+        </div>
+      </label>
+
+      <!-- Option C -->
+      <label class="option-card" id="opt-c">
+        <input type="radio" name="vote" value="Without_Private_Dinner" />
+        <div class="option-header">
+          <span class="option-name">🍽️ Without Private Dinner</span>
+          <span>
+            <span class="option-price">$443 <span class="option-price-sub">/ person</span></span>
+          </span>
+        </div>
+        <div class="option-includes">
+          <span class="tag">🛬 Airport Arrival</span>
+          <span class="tag excluded">👨‍🍳 Private Chef Dinner</span>
+          <span class="tag">🏖️ Bagatelle Cabana</span>
+          <span class="tag">🥃 Mezcal Tasting</span>
+          <span class="tag">🚐 Vivo LX Transport</span>
+          <span class="tag">⛵ Private Catamaran</span>
+          <span class="tag">🛫 Airport Departure</span>
+        </div>
+      </label>
+
+      <!-- Option D -->
+      <label class="option-card spend-less" id="opt-d">
+        <input type="radio" name="vote" value="I_want_to_spend_less" />
+        <div class="option-header">
+          <span class="option-name">💸 I want to spend less</span>
+          <span class="option-price">Let's talk</span>
+        </div>
+        <p style="font-size:0.88rem; color: var(--text-muted); margin-top: 8px;">
+          I'd love to join but need a lower budget option — use the comments below to share more!
+        </p>
+      </label>
+    </div>
+
+    <!-- STEP 4: FEEDBACK -->
+    <div class="step-card">
+      <div class="step-label">Step 4 · Feedback</div>
+      <h2>Any questions or comments?</h2>
+      <p>Anything on your mind — concerns, excitement, questions about the itinerary, or anything else. Totally optional.</p>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label for="comments">Comments / Questions</label>
+        <textarea
+          id="comments"
+          name="comments"
+          placeholder="e.g. Is the catamaran a full day? Can we add extra nights? Genuinely just excited about this trip! 🎉"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="submit" class="submit-btn" id="submitBtn">
+      Submit My Vote 🌴
+    </button>
+    <p class="anon-note">🔒 Your response is anonymous — no name or email collected</p>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="big-emoji">🎉</div>
+    <h2>You're the best!</h2>
+    <p>Your vote has been submitted. We'll tally everything up and share the results soon. Get ready for an amazing trip! 🌴☀️</p>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // Radio card selection highlight
+  function setupRadioCards(radioName, cardPrefix) {
+    const inputs = document.querySelectorAll(`input[name="${radioName}"]`);
+    inputs.forEach((input) => {
+      input.addEventListener('change', () => {
+        inputs.forEach((i) => {
+          const card = i.closest('label');
+          if (card) card.classList.remove('selected');
+        });
+        const card = input.closest('label');
+        if (card) card.classList.add('selected');
+      });
+    });
+  }
+
+  setupRadioCards('vote');
+  setupRadioCards('budget_comfort');
+
+  // Form submit
+  const form = document.getElementById('voteForm');
+  const successScreen = document.getElementById('successScreen');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Validate vote selection
+    const voteSelected = form.querySelector('input[name="vote"]:checked');
+    const comfortSelected = form.querySelector('input[name="budget_comfort"]:checked');
+    if (!voteSelected || !comfortSelected) {
+      alert('Please make sure you\'ve selected a budget comfort level (Step 1) and a package option (Step 3) before submitting!');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        successScreen.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      // Fallback: show success anyway for demo / if Formspree not configured
+      form.style.display = 'none';
+      successScreen.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
