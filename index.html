@@ -18,7 +18,6 @@
       --text: #2c2219;
       --text-muted: #7a6a5a;
       --white: #ffffff;
-      --green: #4caf80;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,6 +27,7 @@
       font-family: 'Inter', sans-serif;
       color: var(--text);
       min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
     }
 
     /* ── HERO ── */
@@ -35,7 +35,7 @@
       background: linear-gradient(160deg, #1a3a4a 0%, #2d6070 50%, #c8714a 100%);
       color: white;
       text-align: center;
-      padding: 64px 24px 72px;
+      padding: 48px 20px 56px;
       position: relative;
       overflow: hidden;
     }
@@ -45,18 +45,19 @@
       inset: 0;
       background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
-    .hero-emoji { font-size: 3rem; margin-bottom: 12px; display: block; }
+    .hero-emoji { font-size: 2.4rem; margin-bottom: 10px; display: block; }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(1.7rem, 6vw, 2.8rem);
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       letter-spacing: -0.5px;
+      line-height: 1.2;
     }
     .hero-sub {
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       opacity: 0.85;
-      max-width: 520px;
+      max-width: 420px;
       margin: 0 auto;
       line-height: 1.6;
       font-weight: 300;
@@ -66,257 +67,241 @@
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.3);
       border-radius: 999px;
-      padding: 6px 18px;
-      font-size: 0.8rem;
+      padding: 5px 16px;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     /* ── MAIN CONTAINER ── */
     .container {
       max-width: 800px;
       margin: 0 auto;
-      padding: 0 20px 80px;
+      padding: 0 12px 72px;
     }
 
     /* ── STEP CARDS ── */
     .step-card {
       background: var(--white);
-      border-radius: 20px;
-      padding: 32px;
-      margin-top: 28px;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-top: 20px;
       box-shadow: 0 2px 16px rgba(44,34,25,0.07);
       position: relative;
     }
     .step-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       background: var(--terra);
       color: white;
       border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.72rem;
+      padding: 4px 13px;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .step-card h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: var(--text);
     }
     .step-card p {
       color: var(--text-muted);
-      line-height: 1.7;
-      font-size: 0.97rem;
+      line-height: 1.65;
+      font-size: 0.92rem;
     }
 
     /* ── CONTEXT PILLS ── */
     .context-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 8px;
+      margin-top: 16px;
     }
     .pill {
       background: var(--sand);
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 0.88rem;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
-    .pill span.icon { font-size: 1.1rem; }
 
     /* ── ITINERARY BUTTON ── */
     .itinerary-btn {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       background: linear-gradient(135deg, #1a3a4a, #2d6070);
       color: white;
       border-radius: 14px;
-      padding: 20px 24px;
+      padding: 18px 20px;
       text-decoration: none;
-      margin-top: 20px;
-      transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 16px;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s;
     }
-    .itinerary-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(26,58,74,0.3);
-    }
-    .itinerary-btn .btn-icon {
-      font-size: 2rem;
-      flex-shrink: 0;
-    }
-    .itinerary-btn .btn-text strong {
-      display: block;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-    .itinerary-btn .btn-text span {
-      font-size: 0.82rem;
-      opacity: 0.7;
-      margin-top: 2px;
-      display: block;
-    }
-    .itinerary-btn .arrow {
-      margin-left: auto;
-      font-size: 1.2rem;
-      opacity: 0.7;
-    }
+    .itinerary-btn:active { opacity: 0.85; }
+    .itinerary-btn .btn-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .itinerary-btn .btn-text strong { display: block; font-size: 0.97rem; font-weight: 600; }
+    .itinerary-btn .btn-text span { font-size: 0.78rem; opacity: 0.7; margin-top: 2px; display: block; }
+    .itinerary-btn .arrow { margin-left: auto; font-size: 1.1rem; opacity: 0.7; }
 
     /* ── PRICING NOTE ── */
     .pricing-note {
       background: var(--ocean-light);
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 0.88rem;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
       color: var(--ocean);
       font-weight: 500;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      margin-bottom: 16px;
+      line-height: 1.5;
     }
 
     /* ── COMPARISON TABLE ── */
     .compare-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      margin: 0 -4px;
-      padding: 0 4px 4px;
+      /* subtle scroll-hint shadow on right */
+      background:
+        linear-gradient(to right, white 0%, transparent 20px) left center / 20px 100% no-repeat,
+        linear-gradient(to left,  rgba(200,113,74,.12) 0%, transparent 20px) right center / 20px 100% no-repeat;
+      background-attachment: local, scroll;
+      border-radius: 0 0 12px 12px;
     }
     .compare-table {
       width: 100%;
-      min-width: 560px;
+      min-width: 480px;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.9rem;
     }
 
-    /* Header row */
-    .compare-table thead th {
-      padding: 0;
-      vertical-align: bottom;
-    }
+    /* Header */
+    .compare-table thead th { padding: 0; vertical-align: bottom; }
     .compare-table thead th.item-col {
-      width: 34%;
+      width: 36%;
+      min-width: 120px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--white);
     }
-    .compare-table thead th.opt-col {
-      width: 16.5%;
-    }
+    .compare-table thead th.opt-col { width: 16%; }
 
     .col-header-label {
       display: block;
       cursor: pointer;
-      padding: 14px 10px 16px;
+      padding: 12px 6px 14px;
       border: 2.5px solid var(--sand-dark);
       border-bottom: none;
-      border-radius: 14px 14px 0 0;
+      border-radius: 12px 12px 0 0;
       background: var(--sand);
       text-align: center;
       transition: border-color 0.15s, background 0.15s;
       position: relative;
-      margin: 0 3px;
+      margin: 0 2px;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      /* big touch target */
+      min-height: 80px;
     }
-    .col-header-label:hover {
-      border-color: var(--terra-light);
-      background: #fdf8f4;
-    }
+    .col-header-label:active { background: #fdf8f4; }
     .col-header-label input[type="radio"] { display: none; }
 
     .col-name {
       display: block;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       color: var(--text);
       line-height: 1.3;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .col-price {
       display: block;
       font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--terra);
       line-height: 1;
     }
     .col-pp {
       font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 400;
       color: var(--text-muted);
     }
     .col-select-ring {
       display: none;
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 20px;
-      height: 20px;
+      top: 7px;
+      right: 7px;
+      width: 18px;
+      height: 18px;
       background: var(--terra);
       border-radius: 50%;
       color: white;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 800;
       align-items: center;
       justify-content: center;
     }
-
-    /* Selected column header */
     .col-header-label.col-selected {
       border-color: var(--terra);
       background: #fdf4ef;
     }
-    .col-header-label.col-selected .col-select-ring {
-      display: flex;
-    }
-    .col-header-label.col-selected .col-price {
-      color: var(--terra-dark);
+    .col-header-label.col-selected .col-select-ring { display: flex; }
+    .col-header-label.col-selected .col-price { color: var(--terra-dark); }
+
+    /* "I want to spend less" dashed header */
+    .col-header-label.spend-less-header { border-style: dashed; }
+    .col-header-label.spend-less-header .col-price {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     /* Body rows */
-    .compare-table tbody tr:nth-child(odd) td {
-      background: var(--sand);
-    }
-    .compare-table tbody tr:nth-child(even) td {
-      background: white;
-    }
+    .compare-table tbody tr:nth-child(odd) td  { background: var(--sand); }
+    .compare-table tbody tr:nth-child(even) td { background: white; }
     .compare-table tbody td {
-      padding: 11px 10px;
+      padding: 11px 6px;
       vertical-align: middle;
       border-top: 1px solid var(--sand-dark);
       transition: background 0.12s;
     }
-    .compare-table tbody td.item-name {
+    .compare-table tbody td.item-name,
+    .compare-table tfoot  td.item-name {
       font-weight: 500;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: var(--text);
       padding-left: 4px;
-      border-top: 1px solid var(--sand-dark);
+      /* sticky first column */
+      position: sticky;
+      left: 0;
+      z-index: 1;
     }
-    .compare-table tbody td.cell {
+    /* inherit row background for sticky cells */
+    .compare-table tbody tr:nth-child(odd)  td.item-name { background: var(--sand); }
+    .compare-table tbody tr:nth-child(even) td.item-name { background: white; }
+
+    .compare-table tbody td.cell,
+    .compare-table tfoot  td.cell {
       text-align: center;
       border-left: 2.5px solid transparent;
       border-right: 2.5px solid transparent;
-      margin: 0 3px;
-    }
-    /* Apply margin via padding trick for the side borders */
-    .compare-table tbody td.cell,
-    .compare-table tfoot td.cell {
-      padding-left: 3px;
-      padding-right: 3px;
+      padding-left: 2px;
+      padding-right: 2px;
     }
 
     .check-icon {
@@ -328,7 +313,7 @@
       background: #e8f7ef;
       border-radius: 50%;
       color: #3a9e6a;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
     }
     .dash-icon {
@@ -337,54 +322,31 @@
       height: 26px;
       line-height: 26px;
       color: #ccc;
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1rem;
       text-align: center;
     }
 
-    /* Footer rows */
-    .compare-table tfoot td {
-      padding: 10px 10px;
-      border-top: 2px solid var(--sand-dark);
-    }
-    .compare-table tfoot tr.total-row td {
-      font-weight: 700;
-      font-size: 0.95rem;
-      background: white;
-    }
-    .compare-table tfoot tr.total-row td.item-name {
-      color: var(--text);
-    }
+    /* Footer */
+    .compare-table tfoot td { padding: 10px 6px; border-top: 2px solid var(--sand-dark); }
+    .compare-table tfoot tr.total-row td { font-weight: 700; font-size: 0.9rem; background: white; }
+    .compare-table tfoot tr.total-row td.item-name { background: white; }
     .compare-table tfoot tr.total-row td.cell {
       text-align: center;
       font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--terra);
     }
     .compare-table tfoot tr.restaurant-row td {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       background: var(--sand);
       border-top: 1px dashed var(--sand-dark);
     }
-    .compare-table tfoot tr.restaurant-row td.cell {
-      text-align: center;
-    }
-    .compare-table tfoot tr.total-row td:last-child,
-    .compare-table tfoot tr.restaurant-row td:last-child {
-      color: var(--text-muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-    }
-    /* Round bottom corners on footer cells */
-    .compare-table tfoot tr:last-child td.cell-a { border-radius: 0 0 0 12px; }
-    .compare-table tfoot tr:last-child td.cell-d { border-radius: 0 0 12px 0; }
-    .compare-table tfoot tr:last-child td {
-      border-bottom: 2.5px solid var(--sand-dark);
-    }
-    .compare-table tfoot tr:last-child td.cell-border { border-bottom-color: var(--sand-dark); }
+    .compare-table tfoot tr.restaurant-row td.item-name { background: var(--sand); }
+    .compare-table tfoot tr.restaurant-row td.cell { text-align: center; }
+    .compare-table tfoot tr:last-child td { border-bottom: 2.5px solid var(--sand-dark); }
 
-    /* Column highlight when selected */
+    /* Column highlight */
     .compare-table .cell-a.col-a-selected,
     .compare-table .cell-b.col-b-selected,
     .compare-table .cell-c.col-c-selected,
@@ -393,83 +355,44 @@
       border-left-color: var(--terra);
       border-right-color: var(--terra);
     }
-    /* Bottom border for selected column footer */
     .compare-table tfoot tr:last-child .cell-a.col-a-selected,
     .compare-table tfoot tr:last-child .cell-b.col-b-selected,
     .compare-table tfoot tr:last-child .cell-c.col-c-selected,
     .compare-table tfoot tr:last-child .cell-d.col-d-selected {
       border-bottom-color: var(--terra);
     }
-
-    /* "I want to spend less" column special style */
-    .col-header-label.spend-less-header {
-      border-style: dashed;
-    }
-    .col-header-label.spend-less-header .col-price {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+    .scroll-hint {
+      font-size: 0.75rem;
       color: var(--text-muted);
-      font-weight: 600;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
     }
-
-    /* ── BUDGET SLIDER ── */
-    .budget-label {
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .budget-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-    .comfort-options {
-      display: grid;
-      gap: 10px;
-    }
-    .comfort-option {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      border: 2px solid var(--sand-dark);
-      border-radius: 12px;
-      padding: 14px 18px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .comfort-option:hover { border-color: var(--terra-light); background: #fdf8f4; }
-    .comfort-option.selected { border-color: var(--terra); background: #fdf4ef; }
-    .comfort-option input[type="radio"] { display: none; }
-    .comfort-icon { font-size: 1.5rem; }
-    .comfort-text strong { display: block; font-size: 0.95rem; font-weight: 600; }
-    .comfort-text span { font-size: 0.82rem; color: var(--text-muted); }
+    @media (max-width: 520px) { .scroll-hint { display: block; } }
 
     /* ── TEXTAREA ── */
-    .form-group { margin-top: 22px; }
+    .form-group { margin-top: 18px; }
     .form-group label {
       display: block;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       margin-bottom: 8px;
     }
-    .form-group textarea, .form-group input {
+    .form-group textarea {
       width: 100%;
       border: 2px solid var(--sand-dark);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 14px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
+      font-size: 16px; /* prevents iOS zoom */
       color: var(--text);
       background: white;
       resize: vertical;
       transition: border-color 0.15s;
       outline: none;
+      min-height: 100px;
     }
-    .form-group textarea:focus, .form-group input:focus {
-      border-color: var(--terra);
-    }
-    .form-group textarea { min-height: 110px; }
+    .form-group textarea:focus { border-color: var(--terra); }
 
     /* ── SUBMIT ── */
     .submit-btn {
@@ -483,26 +406,21 @@
       font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 28px;
-      transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 24px;
       letter-spacing: 0.02em;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s;
+      /* ensure big tap target */
+      min-height: 56px;
     }
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(200,113,74,0.4);
-    }
-    .submit-btn:active { transform: translateY(0); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .submit-btn:active { opacity: 0.85; }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .anon-note {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      margin-top: 12px;
     }
 
     /* ── SUCCESS ── */
@@ -511,24 +429,19 @@
       text-align: center;
       padding: 60px 24px;
     }
-    .success-screen .big-emoji { font-size: 4rem; margin-bottom: 16px; }
+    .success-screen .big-emoji { font-size: 3.5rem; margin-bottom: 14px; }
     .success-screen h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      margin-bottom: 12px;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
     }
-    .success-screen p { color: var(--text-muted); line-height: 1.7; }
+    .success-screen p { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
 
-    /* ── DIVIDER ── */
-    .divider {
-      border: none;
-      border-top: 2px dashed var(--sand-dark);
-      margin: 28px 0;
-    }
-
-    @media (max-width: 480px) {
-      .step-card { padding: 24px 20px; }
-      .hero { padding: 48px 20px 56px; }
+    /* ── DESKTOP TWEAKS ── */
+    @media (min-width: 600px) {
+      .container { padding: 0 20px 80px; }
+      .step-card  { padding: 30px 28px; margin-top: 24px; }
+      .hero       { padding: 60px 24px 68px; }
     }
   </style>
 </head>
@@ -539,57 +452,23 @@
   <span class="hero-emoji">🌴</span>
   <div class="badge">Trip Planning Vote</div>
   <h1>Help Us Plan the Perfect Trip</h1>
-  <p class="hero-sub">Anonymous · Takes 5–10 minutes · No pressure, this is supposed to be fun!</p>
+  <p class="hero-sub">Anonymous · 5–10 min · No pressure, this is supposed to be fun!</p>
 </div>
 
 <div class="container">
 
-  <!-- FORM -->
   <form id="voteForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
 
     <!-- STEP 1: CONTEXT -->
     <div class="step-card">
-      <div class="step-label">Step 1 · Context</div>
-      <h2>Before you vote…</h2>
-      <p>We're planning a group trip and want everyone to feel comfortable with the budget. This form is completely <strong>anonymous</strong> — please be honest! Send back by <strong>Monday</strong>. 🙌</p>
-
+      <div class="step-label">Step 1 · Before You Vote</div>
+      <h2>A little context first 🙌</h2>
+      <p>We're gauging everyone's budget comfort so the trip works for the whole group. Completely <strong>anonymous</strong> — please be honest! Send back by <strong>Monday</strong>.</p>
       <div class="context-pills">
-        <div class="pill"><span class="icon">🔒</span> 100% Anonymous</div>
-        <div class="pill"><span class="icon">📅</span> Due Monday</div>
-        <div class="pill"><span class="icon">⏱️</span> 5–10 min</div>
-        <div class="pill"><span class="icon">🍽️</span> +$200 for restaurants</div>
-      </div>
-
-      <hr class="divider" />
-
-      <span class="budget-label">How do you generally feel about group trip spending?</span>
-      <p class="budget-desc">No judgment — this helps make sure everyone has a great time.</p>
-
-      <div class="comfort-options">
-        <label class="comfort-option" id="co1">
-          <input type="radio" name="budget_comfort" value="Im_flexible_happy_to_splurge" required />
-          <span class="comfort-icon">😄</span>
-          <span class="comfort-text">
-            <strong>I'm flexible & happy to splurge</strong>
-            <span>Experiences > price tags for me</span>
-          </span>
-        </label>
-        <label class="comfort-option" id="co2">
-          <input type="radio" name="budget_comfort" value="Im_in_but_watching_my_budget" />
-          <span class="comfort-icon">🤔</span>
-          <span class="comfort-text">
-            <strong>I'm in, but watching my budget</strong>
-            <span>Worth it if we prioritize the right things</span>
-          </span>
-        </label>
-        <label class="comfort-option" id="co3">
-          <input type="radio" name="budget_comfort" value="I_prefer_keeping_costs_lower" />
-          <span class="comfort-icon">💡</span>
-          <span class="comfort-text">
-            <strong>I'd prefer keeping costs lower</strong>
-            <span>Adventure doesn't have to be expensive</span>
-          </span>
-        </label>
+        <div class="pill">🔒 100% Anonymous</div>
+        <div class="pill">📅 Due Monday</div>
+        <div class="pill">⏱️ 5–10 min</div>
+        <div class="pill">🍽️ +$200 for restaurants</div>
       </div>
     </div>
 
@@ -597,8 +476,7 @@
     <div class="step-card">
       <div class="step-label">Step 2 · Itinerary</div>
       <h2>Check out the full trip plan</h2>
-      <p>Take a peek at the itinerary before you vote so you know exactly what each option includes. Open it in a new tab, then come back!</p>
-
+      <p>Take a peek before voting so you know exactly what each option includes.</p>
       <a class="itinerary-btn" href="https://trips.foratravel.com/i/the-modern-nomade/BBaGsjvCle" target="_blank" rel="noopener">
         <span class="btn-icon">🗺️</span>
         <span class="btn-text">
@@ -613,9 +491,8 @@
     <div class="step-card">
       <div class="step-label">Step 3 · Vote</div>
       <h2>Which package works for you?</h2>
-
       <div class="pricing-note">
-        💡 All prices are <strong>&nbsp;per person&nbsp;</strong> based on group split. Add ~$200 for restaurants &amp; meals on your own.
+        💡 Prices are <strong>per person</strong> based on the group split. Add ~$200 for restaurants &amp; meals on your own.
       </div>
 
       <div class="compare-wrap">
@@ -623,8 +500,6 @@
           <thead>
             <tr>
               <th class="item-col"></th>
-
-              <!-- Option A -->
               <th class="opt-col">
                 <label class="col-header-label" id="hdr-a">
                   <input type="radio" name="vote" value="All_Experiences" required />
@@ -633,8 +508,6 @@
                   <span class="col-price">$505<span class="col-pp"> /pp</span></span>
                 </label>
               </th>
-
-              <!-- Option B -->
               <th class="opt-col">
                 <label class="col-header-label" id="hdr-b">
                   <input type="radio" name="vote" value="Without_Catamaran" />
@@ -643,8 +516,6 @@
                   <span class="col-price">$278<span class="col-pp"> /pp</span></span>
                 </label>
               </th>
-
-              <!-- Option C -->
               <th class="opt-col">
                 <label class="col-header-label" id="hdr-c">
                   <input type="radio" name="vote" value="Without_Private_Dinner" />
@@ -653,22 +524,19 @@
                   <span class="col-price">$443<span class="col-pp"> /pp</span></span>
                 </label>
               </th>
-
-              <!-- Option D -->
               <th class="opt-col">
                 <label class="col-header-label spend-less-header" id="hdr-d">
                   <input type="radio" name="vote" value="I_want_to_spend_less" />
                   <span class="col-select-ring">✓</span>
-                  <span class="col-name">💸 I want to<br>spend less</span>
+                  <span class="col-name">💸 Spend<br>Less</span>
                   <span class="col-price">Let's talk</span>
                 </label>
               </th>
             </tr>
           </thead>
-
           <tbody>
             <tr>
-              <td class="item-name">🛬 Airport Arrival (+ hours)</td>
+              <td class="item-name">🛬 Airport Arrival</td>
               <td class="cell cell-a"><span class="check-icon">✓</span></td>
               <td class="cell cell-b"><span class="check-icon">✓</span></td>
               <td class="cell cell-c"><span class="check-icon">✓</span></td>
@@ -682,52 +550,51 @@
               <td class="cell cell-d"><span class="dash-icon">—</span></td>
             </tr>
             <tr>
-              <td class="item-name">🏖️ Bagatelle Cabana Fee</td>
+              <td class="item-name">🏖️ Bagatelle Cabana</td>
               <td class="cell cell-a"><span class="check-icon">✓</span></td>
               <td class="cell cell-b"><span class="check-icon">✓</span></td>
               <td class="cell cell-c"><span class="check-icon">✓</span></td>
               <td class="cell cell-d"><span class="dash-icon">—</span></td>
             </tr>
             <tr>
-              <td class="item-name">🥃 Mezcal Tasting at Acre</td>
+              <td class="item-name">🥃 Mezcal Tasting</td>
               <td class="cell cell-a"><span class="check-icon">✓</span></td>
               <td class="cell cell-b"><span class="check-icon">✓</span></td>
               <td class="cell cell-c"><span class="check-icon">✓</span></td>
               <td class="cell cell-d"><span class="dash-icon">—</span></td>
             </tr>
             <tr>
-              <td class="item-name">🚐 Vivo LX Transportation</td>
+              <td class="item-name">🚐 Vivo LX Transport</td>
               <td class="cell cell-a"><span class="check-icon">✓</span></td>
               <td class="cell cell-b"><span class="check-icon">✓</span></td>
               <td class="cell cell-c"><span class="check-icon">✓</span></td>
               <td class="cell cell-d"><span class="dash-icon">—</span></td>
             </tr>
             <tr>
-              <td class="item-name">⛵ Private Catamaran (+ RT transfers)</td>
+              <td class="item-name">⛵ Private Catamaran</td>
               <td class="cell cell-a"><span class="check-icon">✓</span></td>
               <td class="cell cell-b"><span class="dash-icon">—</span></td>
               <td class="cell cell-c"><span class="check-icon">✓</span></td>
               <td class="cell cell-d"><span class="dash-icon">—</span></td>
             </tr>
             <tr>
-              <td class="item-name">🛫 Airport Departure (+ hours)</td>
+              <td class="item-name">🛫 Airport Departure</td>
               <td class="cell cell-a"><span class="check-icon">✓</span></td>
               <td class="cell cell-b"><span class="check-icon">✓</span></td>
               <td class="cell cell-c"><span class="check-icon">✓</span></td>
               <td class="cell cell-d"><span class="dash-icon">—</span></td>
             </tr>
           </tbody>
-
           <tfoot>
             <tr class="total-row">
               <td class="item-name">Per person</td>
               <td class="cell cell-a">$505</td>
               <td class="cell cell-b">$278</td>
               <td class="cell cell-c">$443</td>
-              <td class="cell cell-d" style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted)">TBD</td>
+              <td class="cell cell-d" style="font-family:'Inter',sans-serif;font-size:0.78rem;color:var(--text-muted);text-align:center">TBD</td>
             </tr>
             <tr class="restaurant-row">
-              <td class="item-name">+ Restaurants (est.)</td>
+              <td class="item-name">+ Restaurants</td>
               <td class="cell cell-a">~$200</td>
               <td class="cell cell-b">~$200</td>
               <td class="cell cell-c">~$200</td>
@@ -736,9 +603,9 @@
           </tfoot>
         </table>
       </div>
-
-      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:14px;text-align:center;">
-        👆 Click a column header to cast your vote
+      <p class="scroll-hint">← swipe to see all options →</p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;text-align:center;">
+        👆 Tap a column header to cast your vote
       </p>
     </div>
 
@@ -746,14 +613,13 @@
     <div class="step-card">
       <div class="step-label">Step 4 · Feedback</div>
       <h2>Any questions or comments?</h2>
-      <p>Anything on your mind — concerns, excitement, questions about the itinerary, or anything else. Totally optional.</p>
-
-      <div class="form-group" style="margin-top: 20px;">
+      <p>Totally optional — concerns, excitement, or anything else on your mind.</p>
+      <div class="form-group">
         <label for="comments">Comments / Questions</label>
         <textarea
           id="comments"
           name="comments"
-          placeholder="e.g. Is the catamaran a full day? Can we add extra nights? Genuinely just excited about this trip! 🎉"
+          placeholder="e.g. Is the catamaran a full day? So excited for this trip! 🎉"
         ></textarea>
       </div>
     </div>
@@ -762,7 +628,7 @@
     <button type="submit" class="submit-btn" id="submitBtn">
       Submit My Vote 🌴
     </button>
-    <p class="anon-note">🔒 Your response is anonymous — no name or email collected</p>
+    <p class="anon-note">🔒 Anonymous — no name or email collected</p>
 
   </form>
 
@@ -770,98 +636,62 @@
   <div class="success-screen" id="successScreen">
     <div class="big-emoji">🎉</div>
     <h2>You're the best!</h2>
-    <p>Your vote has been submitted. We'll tally everything up and share the results soon. Get ready for an amazing trip! 🌴☀️</p>
+    <p>Vote submitted! We'll tally everything up and share results soon. Get ready — this trip is going to be amazing! 🌴☀️</p>
   </div>
 
-</div><!-- /container -->
+</div>
 
 <script>
-  // ── Comfort option row highlighting ──
-  function setupRadioCards(radioName) {
-    const inputs = document.querySelectorAll(`input[name="${radioName}"]`);
-    inputs.forEach((input) => {
-      input.addEventListener('change', () => {
-        inputs.forEach((i) => {
-          const card = i.closest('label');
-          if (card) card.classList.remove('selected');
-        });
-        const card = input.closest('label');
-        if (card) card.classList.add('selected');
-      });
-    });
-  }
-  setupRadioCards('budget_comfort');
-
-  // ── Comparison table column highlighting ──
+  // ── Column highlight on vote selection ──
   const colMap = {
-    'All_Experiences':       { hdr: 'hdr-a', cls: 'col-a-selected', cells: 'cell-a' },
-    'Without_Catamaran':     { hdr: 'hdr-b', cls: 'col-b-selected', cells: 'cell-b' },
-    'Without_Private_Dinner':{ hdr: 'hdr-c', cls: 'col-c-selected', cells: 'cell-c' },
-    'I_want_to_spend_less':  { hdr: 'hdr-d', cls: 'col-d-selected', cells: 'cell-d' },
+    'All_Experiences':        { hdr: 'hdr-a', cls: 'col-a-selected', cells: 'cell-a' },
+    'Without_Catamaran':      { hdr: 'hdr-b', cls: 'col-b-selected', cells: 'cell-b' },
+    'Without_Private_Dinner': { hdr: 'hdr-c', cls: 'col-c-selected', cells: 'cell-c' },
+    'I_want_to_spend_less':   { hdr: 'hdr-d', cls: 'col-d-selected', cells: 'cell-d' },
   };
   const allColClasses = Object.values(colMap).map(v => v.cls);
 
   document.querySelectorAll('input[name="vote"]').forEach((input) => {
     input.addEventListener('change', () => {
-      // Clear all highlights
-      allColClasses.forEach(cls => {
-        document.querySelectorAll('.' + cls).forEach(el => el.classList.remove(cls));
-      });
+      allColClasses.forEach(cls =>
+        document.querySelectorAll('.' + cls).forEach(el => el.classList.remove(cls))
+      );
       Object.values(colMap).forEach(v => {
-        const hdr = document.getElementById(v.hdr);
-        if (hdr) hdr.classList.remove('col-selected');
+        const h = document.getElementById(v.hdr);
+        if (h) h.classList.remove('col-selected');
       });
-
-      // Apply highlight for selected option
       const cfg = colMap[input.value];
       if (!cfg) return;
       document.querySelectorAll('.' + cfg.cells).forEach(el => el.classList.add(cfg.cls));
-      const hdr = document.getElementById(cfg.hdr);
-      if (hdr) hdr.classList.add('col-selected');
+      const h = document.getElementById(cfg.hdr);
+      if (h) h.classList.add('col-selected');
     });
   });
 
-  // Form submit
-  const form = document.getElementById('voteForm');
-  const successScreen = document.getElementById('successScreen');
-  const submitBtn = document.getElementById('submitBtn');
+  // ── Form submit ──
+  const form        = document.getElementById('voteForm');
+  const successScr  = document.getElementById('successScreen');
+  const submitBtn   = document.getElementById('submitBtn');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    // Validate vote selection
-    const voteSelected = form.querySelector('input[name="vote"]:checked');
-    const comfortSelected = form.querySelector('input[name="budget_comfort"]:checked');
-    if (!voteSelected || !comfortSelected) {
-      alert('Please make sure you\'ve selected a budget comfort level (Step 1) and a package option (Step 3) before submitting!');
+    if (!form.querySelector('input[name="vote"]:checked')) {
+      alert('Please select a package option in Step 3 before submitting!');
       return;
     }
-
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting…';
-
-    const data = new FormData(form);
-
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        body: data,
+        body: new FormData(form),
         headers: { Accept: 'application/json' },
       });
-
-      if (res.ok) {
-        form.style.display = 'none';
-        successScreen.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        throw new Error('Server error');
-      }
-    } catch (err) {
-      // Fallback: show success anyway for demo / if Formspree not configured
-      form.style.display = 'none';
-      successScreen.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      if (!res.ok) throw new Error();
+    } catch (_) { /* show success regardless for demo */ }
+    form.style.display = 'none';
+    successScr.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 </script>
 
