@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /tmp/trip-vote)",
+      "Read(//tmp/**)",
+      "Bash(mkdir -p /Users/yeseniagonzalez/Documents/Claude/bachlorette/.claude)",
+      "Bash(cp /tmp/trip-vote/.claude/launch.json /Users/yeseniagonzalez/Documents/Claude/bachlorette/.claude/launch.json)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(git init:*)",
+      "Bash(git remote:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git push:*)",
+      "Bash(gh auth:*)",
+      "Bash(ssh-add -l)",
+      "Bash(ssh -T git@github.com)"
+    ]
+  }
+}
