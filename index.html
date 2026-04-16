@@ -201,7 +201,7 @@
     .col-header-label {
       display: block;
       cursor: pointer;
-      padding: 12px 6px 14px;
+      padding: 12px 6px 10px;
       border: 2.5px solid var(--sand-dark);
       border-bottom: none;
       border-radius: 12px 12px 0 0;
@@ -212,8 +212,6 @@
       margin: 0 2px;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      /* big touch target */
-      min-height: 80px;
     }
     .col-header-label:active { background: #fdf8f4; }
     .col-header-label input[type="radio"] { display: none; }
@@ -233,6 +231,7 @@
       font-weight: 700;
       color: var(--terra);
       line-height: 1;
+      margin-bottom: 10px;
     }
     .col-pp {
       font-family: 'Inter', sans-serif;
@@ -240,27 +239,38 @@
       font-weight: 400;
       color: var(--text-muted);
     }
-    .col-select-ring {
-      display: none;
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 18px;
-      height: 18px;
-      background: var(--terra);
-      border-radius: 50%;
-      color: white;
-      font-size: 0.65rem;
-      font-weight: 800;
-      align-items: center;
-      justify-content: center;
+
+    /* ── SELECT PILL inside each header ── */
+    .col-select-pill {
+      display: block;
+      margin: 0 auto;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sand-dark);
+      background: white;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
     }
+    .col-header-label:hover .col-select-pill {
+      border-color: var(--terra-light);
+      color: var(--terra);
+    }
+
+    /* Selected state */
     .col-header-label.col-selected {
       border-color: var(--terra);
       background: #fdf4ef;
     }
-    .col-header-label.col-selected .col-select-ring { display: flex; }
     .col-header-label.col-selected .col-price { color: var(--terra-dark); }
+    .col-header-label.col-selected .col-select-pill {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: white;
+    }
 
     /* "I want to spend less" dashed header */
     .col-header-label.spend-less-header { border-style: dashed; }
@@ -503,33 +513,33 @@
               <th class="opt-col">
                 <label class="col-header-label" id="hdr-a">
                   <input type="radio" name="vote" value="All_Experiences" required />
-                  <span class="col-select-ring">✓</span>
                   <span class="col-name">✨ All<br>Experiences</span>
                   <span class="col-price">$505<span class="col-pp"> /pp</span></span>
+                  <span class="col-select-pill">Select</span>
                 </label>
               </th>
               <th class="opt-col">
                 <label class="col-header-label" id="hdr-b">
                   <input type="radio" name="vote" value="Without_Catamaran" />
-                  <span class="col-select-ring">✓</span>
                   <span class="col-name">🏖️ Without<br>Catamaran</span>
                   <span class="col-price">$278<span class="col-pp"> /pp</span></span>
+                  <span class="col-select-pill">Select</span>
                 </label>
               </th>
               <th class="opt-col">
                 <label class="col-header-label" id="hdr-c">
                   <input type="radio" name="vote" value="Without_Private_Dinner" />
-                  <span class="col-select-ring">✓</span>
                   <span class="col-name">🍽️ Without<br>Priv. Dinner</span>
                   <span class="col-price">$443<span class="col-pp"> /pp</span></span>
+                  <span class="col-select-pill">Select</span>
                 </label>
               </th>
               <th class="opt-col">
                 <label class="col-header-label spend-less-header" id="hdr-d">
                   <input type="radio" name="vote" value="I_want_to_spend_less" />
-                  <span class="col-select-ring">✓</span>
                   <span class="col-name">💸 Spend<br>Less</span>
                   <span class="col-price">Let's talk</span>
+                  <span class="col-select-pill">Select</span>
                 </label>
               </th>
             </tr>
@@ -604,9 +614,6 @@
         </table>
       </div>
       <p class="scroll-hint">← swipe to see all options →</p>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;text-align:center;">
-        👆 Tap a column header to cast your vote
-      </p>
     </div>
 
     <!-- STEP 4: FEEDBACK -->
@@ -653,18 +660,29 @@
 
   document.querySelectorAll('input[name="vote"]').forEach((input) => {
     input.addEventListener('change', () => {
+      // Clear all highlights + reset pill text
       allColClasses.forEach(cls =>
         document.querySelectorAll('.' + cls).forEach(el => el.classList.remove(cls))
       );
       Object.values(colMap).forEach(v => {
         const h = document.getElementById(v.hdr);
-        if (h) h.classList.remove('col-selected');
+        if (h) {
+          h.classList.remove('col-selected');
+          const pill = h.querySelector('.col-select-pill');
+          if (pill) pill.textContent = 'Select';
+        }
       });
+
+      // Apply highlight + update pill for selection
       const cfg = colMap[input.value];
       if (!cfg) return;
       document.querySelectorAll('.' + cfg.cells).forEach(el => el.classList.add(cfg.cls));
       const h = document.getElementById(cfg.hdr);
-      if (h) h.classList.add('col-selected');
+      if (h) {
+        h.classList.add('col-selected');
+        const pill = h.querySelector('.col-select-pill');
+        if (pill) pill.textContent = '✓ Voting for this';
+      }
     });
   });
 
